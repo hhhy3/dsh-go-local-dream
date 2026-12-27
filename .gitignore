@@ -14,3 +14,6 @@ Thumbs.db
 # Generated image previews and temporary files
 *.tmp
 *.log
+
+# Packed release tarballs
+*.tgz
