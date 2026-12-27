@@ -1,0 +1,452 @@
+{
+  "name": "local-dream",
+  "version": "1.4.5",
+  "description": "DSH Go 插件：直接调用 Local Dream 的原生 /generate 接口，支持全部生成参数、原生面板、实时进度与内存监控。",
+  "license": "MIT",
+  "author": "hhhy3",
+  "homepage": "https://github.com/hhhy3/dsh-go-local-dream#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hhhy3/dsh-go-local-dream.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hhhy3/dsh-go-local-dream/issues"
+  },
+  "keywords": [
+    "dsh-go",
+    "dsh",
+    "deepseek-harness",
+    "local-dream",
+    "stable-diffusion",
+    "image-generation",
+    "img2img",
+    "inpainting",
+    "android",
+    "plugin"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "canvas",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "Local Dream",
+      "en": "Local Dream"
+    },
+    "icon": "generate-image",
+    "capabilities": [
+      "files",
+      "hooks",
+      "attach",
+      "canvas",
+      "audio",
+      "voice",
+      "micro",
+      "overlay"
+    ],
+    "contributes": {
+      "panels": [
+        {
+          "id": "localdream",
+          "title": {
+            "zh": "Local Dream",
+            "en": "Local Dream"
+          },
+          "icon": "generate-image",
+          "placement": [
+            "session.tab",
+            "features",
+            "plugin"
+          ],
+          "presentation": "sheet"
+        },
+        {
+          "id": "localdream-monitor",
+          "title": {
+            "zh": "运行状态",
+            "en": "Runtime"
+          },
+          "icon": "chart",
+          "placement": [
+            "session.tab",
+            "features",
+            "plugin"
+          ],
+          "presentation": "sheet"
+        }
+      ],
+      "composer.tools": [
+        {
+          "id": "open-localdream",
+          "label": {
+            "zh": "本地生图",
+            "en": "Local"
+          },
+          "icon": "generate-image",
+          "panel": "localdream"
+        }
+      ],
+      "composer.actions": [
+        {
+          "id": "localdream-capsule",
+          "label": {
+            "zh": "生图",
+            "en": "Image"
+          },
+          "icon": "generate-image"
+        }
+      ],
+      "turn.note": [
+        {
+          "id": "localdream-note"
+        }
+      ],
+      "settings.items": [
+        {
+          "id": "localdream-open",
+          "group": "plugins",
+          "kind": "panel",
+          "label": {
+            "zh": "Local Dream",
+            "en": "Local Dream"
+          },
+          "subtitle": {
+            "zh": "打开生图面板",
+            "en": "Open image panel"
+          },
+          "icon": "generate-image",
+          "panel": "localdream"
+        },
+        {
+          "id": "localdream-settings-status",
+          "group": "plugins",
+          "kind": "panel",
+          "label": {
+            "zh": "Local Dream 状态",
+            "en": "LD status"
+          },
+          "subtitle": {
+            "zh": "检测连接",
+            "en": "Check connection"
+          },
+          "icon": "chart",
+          "panel": "localdream-monitor"
+        }
+      ],
+      "files.actions": [
+        {
+          "id": "localdream-use-file",
+          "label": {
+            "zh": "用作输入图",
+            "en": "Use as image"
+          },
+          "icon": "generate-image",
+          "extensions": [
+            ".png",
+            ".jpg",
+            ".jpeg",
+            ".webp"
+          ]
+        }
+      ],
+      "artifacts.actions": [
+        {
+          "id": "localdream-use-artifact",
+          "label": {
+            "zh": "用作输入图",
+            "en": "Use as image"
+          },
+          "icon": "generate-image",
+          "extensions": [
+            ".png",
+            ".jpg",
+            ".jpeg",
+            ".webp"
+          ]
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "localdream-status",
+          "icon": "generate-image",
+          "panel": "localdream"
+        }
+      ],
+      "message.actions": [
+        {
+          "id": "localdream-message-prompt",
+          "label": {
+            "zh": "用作提示词",
+            "en": "Use prompt"
+          },
+          "icon": "summary"
+        },
+        {
+          "id": "localdream-message-copy",
+          "label": {
+            "zh": "复制提示词",
+            "en": "Copy prompt"
+          },
+          "icon": "copy"
+        }
+      ],
+      "session.actions": [
+        {
+          "id": "localdream-session-open",
+          "label": {
+            "zh": "本地生图",
+            "en": "Local Dream"
+          },
+          "icon": "generate-image"
+        },
+        {
+          "id": "localdream-session-runtime",
+          "label": {
+            "zh": "运行状态",
+            "en": "Runtime"
+          },
+          "icon": "chart"
+        }
+      ],
+      "chat.header.actions": [
+        {
+          "id": "localdream-header",
+          "label": {
+            "zh": "生图",
+            "en": "Image"
+          },
+          "icon": "generate-image",
+          "panel": "localdream"
+        }
+      ],
+      "emptyState.starters": [
+        {
+          "id": "localdream-starter-draw",
+          "title": {
+            "zh": "画一张图",
+            "en": "Draw an image"
+          },
+          "subtitle": {
+            "zh": "打开 Local Dream 生图面板",
+            "en": "Open the Local Dream panel"
+          },
+          "icon": "generate-image",
+          "panel": "localdream"
+        },
+        {
+          "id": "localdream-starter-runtime",
+          "title": {
+            "zh": "生图运行状态",
+            "en": "Image runtime"
+          },
+          "subtitle": {
+            "zh": "连接、进度和内存",
+            "en": "Connection, progress and memory"
+          },
+          "icon": "chart",
+          "panel": "localdream-monitor"
+        }
+      ],
+      "quickPanel.entries": [
+        {
+          "id": "localdream-quick",
+          "label": {
+            "zh": "Local Dream",
+            "en": "Local Dream"
+          },
+          "subtitle": {
+            "zh": "本地生图",
+            "en": "Local image"
+          },
+          "icon": "generate-image",
+          "panel": "localdream"
+        }
+      ],
+      "drawer.shortcuts": [
+        {
+          "id": "localdream-drawer",
+          "label": {
+            "zh": "Local Dream",
+            "en": "Local Dream"
+          },
+          "icon": "generate-image",
+          "panel": "localdream"
+        }
+      ],
+      "drawer.sessionBadge": [
+        {
+          "id": "localdream-badge"
+        }
+      ],
+      "overview.cards": [
+        {
+          "id": "localdream-overview",
+          "title": {
+            "zh": "Local Dream",
+            "en": "Local Dream"
+          },
+          "icon": "generate-image"
+        }
+      ],
+      "diff.actions": [
+        {
+          "id": "localdream-diff-prompt",
+          "label": {
+            "zh": "用作提示词",
+            "en": "Use prompt"
+          },
+          "icon": "summary"
+        }
+      ],
+      "terminal.toolbar": [
+        {
+          "id": "localdream-terminal",
+          "label": {
+            "zh": "本地生图",
+            "en": "Local"
+          },
+          "icon": "generate-image",
+          "panel": "localdream"
+        }
+      ],
+      "composer.commands": [
+        {
+          "id": "localdream-command-dream",
+          "name": "dream",
+          "label": {
+            "zh": "生图",
+            "en": "Image"
+          },
+          "description": {
+            "zh": "打开 Local Dream 生图面板",
+            "en": "Open the Local Dream panel"
+          },
+          "hint": {
+            "zh": "打开 Local Dream",
+            "en": "Open Local Dream"
+          },
+          "icon": "generate-image",
+          "panel": "localdream"
+        },
+        {
+          "id": "localdream-command-runtime",
+          "name": "dreamstatus",
+          "label": {
+            "zh": "运行状态",
+            "en": "Runtime"
+          },
+          "description": {
+            "zh": "查看 Local Dream 连接与进度",
+            "en": "Local Dream connection and progress"
+          },
+          "icon": "chart",
+          "panel": "localdream-monitor"
+        }
+      ],
+      "composer.mentions": [
+        {
+          "id": "localdream-mention",
+          "prefix": "dream",
+          "label": {
+            "zh": "生图",
+            "en": "Image"
+          },
+          "icon": "generate-image"
+        }
+      ],
+      "message.fences": [
+        {
+          "id": "localdream-fence",
+          "languages": [
+            "localdream"
+          ],
+          "label": {
+            "zh": "Local Dream 参数",
+            "en": "Local Dream"
+          },
+          "icon": "generate-image"
+        }
+      ],
+      "themes": [
+        {
+          "id": "localdream-theme",
+          "label": {
+            "zh": "Local Dream 蓝",
+            "en": "Local Dream Blue"
+          },
+          "description": {
+            "zh": "Local Dream 插件主题",
+            "en": "Local Dream plugin theme"
+          },
+          "extends": "terminal-noir"
+        }
+      ],
+      "canvases": [
+        {
+          "id": "localdream-canvas",
+          "title": {
+            "zh": "Local Dream 画布",
+            "en": "Local Dream"
+          },
+          "icon": "generate-image",
+          "root": "canvas",
+          "entry": "index.html",
+          "placement": [
+            "session.tab",
+            "features",
+            "chat.panel"
+          ],
+          "presentation": "sheet",
+          "fallbackPanel": "localdream"
+        }
+      ],
+      "media": [
+        {
+          "id": "localdream-media"
+        }
+      ],
+      "micro": [
+        {
+          "id": "localdream-micro"
+        }
+      ],
+      "overlays": [
+        {
+          "id": "localdream-overlay",
+          "channel": "localdream-micro"
+        }
+      ],
+      "composer.docks": [
+        {
+          "id": "localdream-live",
+          "title": {
+            "zh": "Local Dream",
+            "en": "Local Dream"
+          },
+          "icon": "chart",
+          "collapsible": true,
+          "defaultCollapsed": false
+        }
+      ]
+    },
+    "wants": [
+      "message",
+      "diff"
+    ]
+  }
+}

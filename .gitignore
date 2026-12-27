@@ -1,0 +1,16 @@
+# Runtime plugin data (saved panel settings, caches)
+data/
+
+# Node / npm artifacts
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+package-lock.json
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Generated image previews and temporary files
+*.tmp
+*.log
