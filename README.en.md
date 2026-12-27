@@ -1,6 +1,7 @@
 # DSH Go · Local Dream
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/dsh-go-local-dream.svg)](https://www.npmjs.com/package/dsh-go-local-dream)
 
 [简体中文](README.md) | English
 
@@ -27,31 +28,31 @@ In the phone's Ubuntu environment:
 
 ```sh
 mkdir -p ~/.dsh/dsh-go/plugins
-git clone https://github.com/hhhy3/dsh-go-local-dream.git ~/.dsh/dsh-go/plugins/local-dream
-dsh plugin --profile web add ~/.dsh/dsh-go/plugins/local-dream
+git clone https://github.com/hhhy3/dsh-go-local-dream.git ~/.dsh/dsh-go/plugins/dsh-go-local-dream
+dsh plugin --profile web add ~/.dsh/dsh-go/plugins/dsh-go-local-dream
 ```
 
 After installation, open DSH Go and find **Local Dream** in Settings → Plugins. The plugin detail page lets you toggle each native entry point. The plugin is installed as a link to the clone directory, so don't delete the directory.
 
 ### From a release
 
-Download the [v1.4.5 package](https://github.com/hhhy3/dsh-go-local-dream/releases/tag/v1.4.5), extract it, then install:
+Download the [v1.4.6 package](https://github.com/hhhy3/dsh-go-local-dream/releases/tag/v1.4.6), extract it, then install:
 
 ```sh
-mkdir -p ~/.dsh/dsh-go/plugins/local-dream
-tar -xzf local-dream-1.4.5.tgz -C ~/.dsh/dsh-go/plugins/local-dream --strip-components=1
-dsh plugin --profile web add ~/.dsh/dsh-go/plugins/local-dream
+mkdir -p ~/.dsh/dsh-go/plugins/dsh-go-local-dream
+tar -xzf dsh-go-local-dream-1.4.6.tgz -C ~/.dsh/dsh-go/plugins/dsh-go-local-dream --strip-components=1
+dsh plugin --profile web add ~/.dsh/dsh-go/plugins/dsh-go-local-dream
 ```
 
 ### Update / uninstall
 
 ```sh
 # Update: pull the latest source, then restart the kernel/engine in the app
-cd ~/.dsh/dsh-go/plugins/local-dream && git pull
+cd ~/.dsh/dsh-go/plugins/dsh-go-local-dream && git pull
 
 # Uninstall
-dsh plugin --profile web remove local-dream
-rm -rf ~/.dsh/dsh-go/plugins/local-dream
+dsh plugin --profile web remove dsh-go-local-dream
+rm -rf ~/.dsh/dsh-go/plugins/dsh-go-local-dream
 ```
 
 > Changes to `lib/index.js` need an engine restart. Changes to the `package.json` manifest are picked up automatically by the app.

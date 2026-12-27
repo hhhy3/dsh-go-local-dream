@@ -1,8 +1,11 @@
 {
-  "name": "local-dream",
-  "version": "1.4.5",
+  "name": "dsh-go-local-dream",
+  "version": "1.4.6",
   "description": "DSH Go 插件：直接调用 Local Dream 的原生 /generate 接口，支持全部生成参数、原生面板、实时进度与内存监控。",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "author": "hhhy3",
   "homepage": "https://github.com/hhhy3/dsh-go-local-dream#readme",
   "repository": {

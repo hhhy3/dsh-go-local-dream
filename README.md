@@ -1,6 +1,7 @@
 # DSH Go · Local Dream
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/dsh-go-local-dream.svg)](https://www.npmjs.com/package/dsh-go-local-dream)
 
 [简体中文](README.md) | [English](README.en.md)
 
@@ -27,31 +28,31 @@
 
 ```sh
 mkdir -p ~/.dsh/dsh-go/plugins
-git clone https://github.com/hhhy3/dsh-go-local-dream.git ~/.dsh/dsh-go/plugins/local-dream
-dsh plugin --profile web add ~/.dsh/dsh-go/plugins/local-dream
+git clone https://github.com/hhhy3/dsh-go-local-dream.git ~/.dsh/dsh-go/plugins/dsh-go-local-dream
+dsh plugin --profile web add ~/.dsh/dsh-go/plugins/dsh-go-local-dream
 ```
 
 装好后打开 DSH Go，在「设置 → 插件」里找到 **Local Dream**。插件详情页可以逐个开关原生界面入口。安装是以链接方式指向克隆目录的，目录不能删。
 
 ### 从 Release 安装
 
-下载 [v1.4.5 的插件包](https://github.com/hhhy3/dsh-go-local-dream/releases/tag/v1.4.5)，解压后再安装：
+下载 [v1.4.6 的插件包](https://github.com/hhhy3/dsh-go-local-dream/releases/tag/v1.4.6)，解压后再安装：
 
 ```sh
-mkdir -p ~/.dsh/dsh-go/plugins/local-dream
-tar -xzf local-dream-1.4.5.tgz -C ~/.dsh/dsh-go/plugins/local-dream --strip-components=1
-dsh plugin --profile web add ~/.dsh/dsh-go/plugins/local-dream
+mkdir -p ~/.dsh/dsh-go/plugins/dsh-go-local-dream
+tar -xzf dsh-go-local-dream-1.4.6.tgz -C ~/.dsh/dsh-go/plugins/dsh-go-local-dream --strip-components=1
+dsh plugin --profile web add ~/.dsh/dsh-go/plugins/dsh-go-local-dream
 ```
 
 ### 更新与卸载
 
 ```sh
 # 更新：拉取最新源码后，在 App 里重启内核 / 引擎
-cd ~/.dsh/dsh-go/plugins/local-dream && git pull
+cd ~/.dsh/dsh-go/plugins/dsh-go-local-dream && git pull
 
 # 卸载
-dsh plugin --profile web remove local-dream
-rm -rf ~/.dsh/dsh-go/plugins/local-dream
+dsh plugin --profile web remove dsh-go-local-dream
+rm -rf ~/.dsh/dsh-go/plugins/dsh-go-local-dream
 ```
 
 > 修改 `lib/index.js` 后需要重启引擎才能生效；只改 `package.json` 清单时 App 会自动重读。

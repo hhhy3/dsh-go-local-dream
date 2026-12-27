@@ -1,4 +1,4 @@
-# id: unique id; name: must equal "name" in package.json.
+# id: unique id; name must equal "name" in package.json.
 - insert:
-    - id: local-dream
-      name: local-dream
+    - id: dsh-go-local-dream
+      name: dsh-go-local-dream
